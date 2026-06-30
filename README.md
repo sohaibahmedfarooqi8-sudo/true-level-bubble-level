@@ -1,9 +1,8 @@
 # 🔵 True Level – Bubble Level App
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7cce13fc-720c-43bf-992a-59b10157140b" width="180" alt="App Icon"/>
 </p>
-
+<img src="https://github.com/user-attachments/assets/8f3e267f-165b-4886-bced-a40ab2522d80" width="180" />
 <p align="center">
   <strong>A professional multi-tool measurement app built with Flutter</strong><br/>
   Bubble Level · Plumb Level · Protractor · Ruler · Altitude · Light Meter · Laser Level · Pendulum · Notes
@@ -24,16 +23,18 @@
 
 ### Onboarding & Splash
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7cce13fc-720c-43bf-992a-59b10157140b" width="180" />
-  <img src="https://github.com/user-attachments/assets/c3340006-0988-4e28-9f04-468f27e471d7" width="180" />
-  <img src="https://github.com/user-attachments/assets/dfcfedfe-a6cb-4fca-b110-817b208a377c" width="180" />
-  <img src="https://github.com/user-attachments/assets/25702d8d-48de-4c23-aeda-245af4b9a88e" width="180" />
+   <img src="https://github.com/user-attachments/assets/255422f1-24ed-4b7a-8595-e52459eedf0e" width="180" />
+  <img src="https://github.com/user-attachments/assets/e2037131-9bf8-4687-9563-349b1f7879e5" width="180" />
+  <img src="https://github.com/user-attachments/assets/daf2d316-6da0-4656-b28b-579328bdc544" width="180" />
+   <img src="https://github.com/user-attachments/assets/c276f8a7-dc69-4c1a-95f0-87c1a1db426d" width="180" />
+
+ 
 </p>
 
 ### Home & Language
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/97a1a0ca-5282-453e-81f0-68bd7f2b00fc" width="180" />
-  <img src="https://github.com/user-attachments/assets/c276f8a7-dc69-4c1a-95f0-87c1a1db426d" width="180" />
+    <img src="https://github.com/user-attachments/assets/c7dcd07e-6bdf-4ed6-a84e-4325c5bf39e6" width="180" />
+   <img src="https://github.com/user-attachments/assets/06050d52-27d4-4a26-ac51-401c8e4f612f" width="180" />
 </p>
 
 ### Core Features
@@ -41,22 +42,26 @@
   <img src="https://github.com/user-attachments/assets/c8b1e99b-2e3a-4c97-930e-5f4d04234a0e" width="180" />
   <img src="https://github.com/user-attachments/assets/e60c69ff-f3c3-4220-8427-a73f5220f142" width="180" />
   <img src="https://github.com/user-attachments/assets/53738e93-2718-4254-b99b-4b0376e4bda6" width="180" />
-  <img src="https://github.com/user-attachments/assets/8f3e267f-165b-4886-bced-a40ab2522d80" width="180" />
+    <img src="https://github.com/user-attachments/assets/ce042e7b-b68d-4696-a5e2-e8c6e4142e39" width="180" />
+
+  
 </p>
 
 ### More Features
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/255422f1-24ed-4b7a-8595-e52459eedf0e" width="180" />
-  <img src="https://github.com/user-attachments/assets/e2037131-9bf8-4687-9563-349b1f7879e5" width="180" />
-  <img src="https://github.com/user-attachments/assets/daf2d316-6da0-4656-b28b-579328bdc544" width="180" />
-  <img src="https://github.com/user-attachments/assets/06050d52-27d4-4a26-ac51-401c8e4f612f" width="180" />
+  <img src="https://github.com/user-attachments/assets/7cce13fc-720c-43bf-992a-59b10157140b" width="180" />
+  <img src="https://github.com/user-attachments/assets/c3340006-0988-4e28-9f04-468f27e471d7" width="180" />
+    <img src="https://github.com/user-attachments/assets/97a1a0ca-5282-453e-81f0-68bd7f2b00fc" width="180" />
+
+  <img src="https://github.com/user-attachments/assets/25702d8d-48de-4c23-aeda-245af4b9a88e" width="180" />
 </p>
 
 ### Pro & Notes
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fdb854c8-de98-4427-8999-0d019fa7a727" width="180" />
-  <img src="https://github.com/user-attachments/assets/c7dcd07e-6bdf-4ed6-a84e-4325c5bf39e6" width="180" />
-  <img src="https://github.com/user-attachments/assets/ce042e7b-b68d-4696-a5e2-e8c6e4142e39" width="180" />
+    <img src="https://github.com/user-attachments/assets/dfcfedfe-a6cb-4fca-b110-817b208a377c" width="180" />
+    <img src="https://github.com/user-attachments/assets/7cce13fc-720c-43bf-992a-59b10157140b" width="180" alt="App Icon"/>
+
 </p>
 
 ---
