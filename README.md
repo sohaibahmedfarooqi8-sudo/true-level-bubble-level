@@ -253,10 +253,10 @@ com.markalytics.bubblelevel
 
 ## 👨‍💻 Developer
 
-Built by **Markalytics**
+Built by **Sohaib Ahmed Farooqi**
 
 ---
 
 ## 📄 License
 
-This project is for portfolio/learning purposes. All rights reserved © 2026 Markalytics.
+This project is for Real World user. All rights reserved © 2026 Elyrion Tecnology.
