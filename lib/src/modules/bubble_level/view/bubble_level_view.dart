@@ -1,4 +1,5 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:bubble_level_app/src/core/constants/app_colors.dart';
 import 'package:bubble_level_app/src/modules/bubble_level/controllers/bubble_level_controllers.dart';
 import 'package:bubble_level_app/src/modules/bubble_level/widgets/bubble_level_widgets.dart';
@@ -38,7 +39,7 @@ class BubbleLevelView extends GetView<BubbleLevelController> {
       elevation: 0,
       leading: IconButton(
         icon: const Icon(Icons.arrow_back, color: Colors.black),
-        onPressed: controller.goBack,
+        onPressed: FeatureBackHandler.goBack,
       ),
       title: const Text(
         'Bubble Level',

@@ -1,3 +1,4 @@
+import 'package:bubble_level_app/src/modules/home/widgets/laser_level_gate_dialog.dart';
 import 'package:bubble_level_app/src/routes/app_routes.dart';
 import 'package:get/get.dart';
 import '../model/feature_model.dart';
@@ -40,10 +41,6 @@ class HomeController extends GetxController {
   ].obs;
 
   void navigateToFeature(FeatureModel feature) {
-    // ✅ No timer call here anymore — AppNavigationAdObserver's
-    // routingCallback (in main.dart) handles showing the ad
-    // automatically on every navigation, with no per-screen code needed.
-
     final normalizedTitle = feature.title
         .replaceAll('\n', ' ')
         .trim()
@@ -66,17 +63,27 @@ class HomeController extends GetxController {
     } else if (normalizedTitle == 'light-meter') {
       Get.toNamed(AppRoutes.lightMeter);
     } else if (normalizedTitle == 'laser-level') {
-      Get.toNamed(AppRoutes.laserLevel);
+      _showLaserLevelGate();
     } else {
       print('No specific route mapping for: ${feature.title}');
     }
   }
 
-  void openPro() {
-    Get.toNamed(AppRoutes.pro);
+  void _showLaserLevelGate() {
+    _openLaserLevelDialog();
   }
 
-  void openMenu() {
-    Get.toNamed(AppRoutes.menu);
-  }
+  void openPro() => Get.toNamed(AppRoutes.pro);
+  void openMenu() => Get.toNamed(AppRoutes.menu);
+}
+
+void _openLaserLevelDialog() {
+  Get.dialog(
+    LaserLevelGateDialog(
+      onAccessGranted: () {
+        Get.toNamed(AppRoutes.laserLevel);
+      },
+    ),
+    barrierDismissible: true,
+  );
 }

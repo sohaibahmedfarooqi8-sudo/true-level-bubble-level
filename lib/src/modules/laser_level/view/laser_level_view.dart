@@ -1,4 +1,5 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:bubble_level_app/src/modules/bubble_level/controllers/bubble_level_controllers.dart';
 import 'package:bubble_level_app/src/modules/laser_level/controllers/laser_level_controllers.dart';
 import 'package:flutter/material.dart';
@@ -34,6 +35,10 @@ class LaserLevelView extends GetView<LaserLevelController> {
       appBar: AppBar(
         backgroundColor: AppColors.white,
         elevation: 0,
+        leading: IconButton(
+          onPressed: () => Get.back(),
+          icon: Icon(Icons.arrow_back),
+        ),
         title: const Text(
           'Laser Level',
           style: TextStyle(color: Colors.black87),

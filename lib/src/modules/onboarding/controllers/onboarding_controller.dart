@@ -8,6 +8,8 @@ import '../models/onboarding_model.dart';
 class OnboardingController extends GetxController {
   late final PageController pageController;
 
+  static const int adPageIndex = 2;
+
   final RxInt currentPage = 0.obs;
 
   final List<OnboardingModel> pages = const [
@@ -41,6 +43,13 @@ class OnboardingController extends GetxController {
     ),
   ];
 
+  int get totalItems => pages.length + 1;
+
+  int pageIndexFromItem(int itemIndex) {
+    if (itemIndex < adPageIndex) return itemIndex;
+    return itemIndex - 1;
+  }
+
   @override
   void onInit() {
     super.onInit();
@@ -55,7 +64,7 @@ class OnboardingController extends GetxController {
 
   void onPageChanged(int index) => currentPage.value = index;
 
-  bool get isLastPage => currentPage.value == pages.length - 1;
+  bool get isLastPage => currentPage.value == totalItems - 1;
 
   void nextPage() {
     if (isLastPage) {

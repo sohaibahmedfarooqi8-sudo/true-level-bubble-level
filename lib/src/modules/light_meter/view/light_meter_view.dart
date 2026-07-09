@@ -1,4 +1,5 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,7 +20,7 @@ class LightMeterView extends GetView<LightMeterController> {
         centerTitle: true,
         elevation: 0,
         leading: IconButton(
-          onPressed: Get.back,
+          onPressed: FeatureBackHandler.goBack,
           icon: const Icon(Icons.arrow_back),
         ),
         title: const Text(

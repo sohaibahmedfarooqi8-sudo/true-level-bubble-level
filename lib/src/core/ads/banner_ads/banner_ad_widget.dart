@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'ad_constants.dart';
-import '../../core/services/remote_config_service.dart';
+import '../ad_constants.dart';
+import '../../services/remote_config_service.dart';
 
 enum BannerAdScreen { onboarding, home, other, splash }
 
@@ -18,13 +18,19 @@ class BannerAdWidget extends StatefulWidget {
 class _BannerAdWidgetState extends State<BannerAdWidget> {
   BannerAd? _bannerAd;
   bool _isLoaded = false;
-
+  int _retryAttempt = 0;
+  static const int _maxRetries = 3;
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_bannerAd == null && !_isLoaded && _shouldShowAd()) {
-      _loadAd();
-    }
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      if (_bannerAd == null && !_isLoaded && _shouldShowAd()) {
+        _loadAd();
+      }
+    });
   }
 
   bool _shouldShowAd() {
@@ -61,11 +67,22 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          _retryAttempt = 0;
           if (mounted) setState(() => _isLoaded = true);
         },
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
           _bannerAd = null;
+
+          //  Retry with delay
+          if (_retryAttempt < _maxRetries && mounted) {
+            _retryAttempt++;
+            final delay = Duration(seconds: _retryAttempt * 2);
+            print('Banner retry $_retryAttempt in ${delay.inSeconds}s');
+            Future.delayed(delay, () {
+              if (mounted) _loadAd();
+            });
+          }
         },
       ),
     )..load();

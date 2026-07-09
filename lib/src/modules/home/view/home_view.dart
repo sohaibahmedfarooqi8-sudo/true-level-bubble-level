@@ -1,4 +1,6 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/ab_banner_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/collapsible_banner_widget.dart';
 import 'package:bubble_level_app/src/core/constants/app_colors.dart';
 import 'package:bubble_level_app/src/modules/home/widgets/feature_grid_item.dart';
 import 'package:bubble_level_app/src/modules/home/widgets/main_feature_card.dart';
@@ -9,7 +11,6 @@ import '../controller/home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,8 +43,10 @@ class HomeView extends GetView<HomeController> {
           ],
         ),
       ),
+      bottomNavigationBar: const CollapsibleBannerWidget(
+        screen: BannerAdScreen.home,
+      ),
       // splash_view.dart - SIRF TESTING, production se pehle hatana
-      bottomNavigationBar: const BannerAdWidget(screen: BannerAdScreen.other),
     );
   }
 

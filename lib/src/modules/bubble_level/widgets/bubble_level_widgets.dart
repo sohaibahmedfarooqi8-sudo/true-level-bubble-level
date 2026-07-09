@@ -26,10 +26,15 @@ class BubbleLevelWidget extends GetView<BubbleLevelController> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Green "level" glow -- fades in behind everything else the
+            // Background Circle
+            Image.asset(AppAssets.levelBackground, width: 280, height: 280),
+
+            // Green "level" glow -- fades in on top of the background the
             // moment the ball is centered, fades back out otherwise.
             // Purely visual: reads controller.isCentered but never
-            // touches x/y/movement logic.
+            // touches x/y/movement logic. Placed AFTER the background
+            // image (not before) so it actually renders on top of it --
+            // an opaque background would otherwise hide it completely.
             Obx(
               () => AnimatedOpacity(
                 duration: const Duration(milliseconds: 200),
@@ -41,7 +46,7 @@ class BubbleLevelWidget extends GetView<BubbleLevelController> {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        Colors.green.withValues(alpha: 0.35),
+                        Colors.green.withValues(alpha: 0.45),
                         Colors.green.withValues(alpha: 0.0),
                       ],
                     ),
@@ -49,9 +54,6 @@ class BubbleLevelWidget extends GetView<BubbleLevelController> {
                 ),
               ),
             ),
-
-            // Background Circle
-            Image.asset(AppAssets.levelBackground, width: 280, height: 280),
 
             // Crosshairs (Vertical Line)
             Container(

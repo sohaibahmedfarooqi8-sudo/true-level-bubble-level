@@ -1,49 +1,23 @@
 import 'dart:io';
 
-/// Holds the AdMob ad unit IDs used across the app.
-///
-/// IMPORTANT: These are Google's official TEST ad unit IDs. They are
-/// safe to ship and will always serve test ads, but they will never
-/// generate real revenue. Replace [_androidBannerProdId], [_iosBannerProdId],
-/// [_androidInterstitialProdId], and [_iosInterstitialProdId] with your
-/// real AdMob ad unit IDs once your AdMob account and app are approved.
-///
-/// Do NOT test with real ad unit IDs on a device that hasn't been
-/// registered as a test device -- AdMob can suspend accounts for
-/// invalid traffic generated this way.
 class AdConstants {
   AdConstants._();
 
-  // ---- MASTER SWITCH ----
-  // Set to false while the app is still being built/tested, so no
-  // banner or interstitial ever loads or shows anywhere in the app --
-  // no need to touch any individual screen. Flip back to true once
-  // the app is finished and ready to monetize.
   static const bool adsEnabled = true;
+  static const bool useTestAds = true;
 
-  // ---- Test IDs (Google official, safe for development) ----
+  // ── Banner ──
+  static const String _androidCollapsibleBannerTestId =
+      'ca-app-pub-3940256099942544/2014213617';
+
+  static String get collapsibleBannerTestId => _androidCollapsibleBannerTestId;
   static const String _androidBannerTestId =
       'ca-app-pub-3940256099942544/6300978111';
   static const String _iosBannerTestId =
       'ca-app-pub-3940256099942544/2934735716';
-
-  static const String _androidInterstitialTestId =
-      'ca-app-pub-3940256099942544/1033173712';
-  static const String _iosInterstitialTestId =
-      'ca-app-pub-3940256099942544/4411468910';
-
-  // ---- Production IDs (replace these when AdMob account is ready) ----
   static const String _androidBannerProdId =
       'REPLACE_WITH_REAL_ANDROID_BANNER_ID';
   static const String _iosBannerProdId = 'REPLACE_WITH_REAL_IOS_BANNER_ID';
-
-  static const String _androidInterstitialProdId =
-      'REPLACE_WITH_REAL_ANDROID_INTERSTITIAL_ID';
-  static const String _iosInterstitialProdId =
-      'REPLACE_WITH_REAL_IOS_INTERSTITIAL_ID';
-
-  /// Flip this to false once you have real ad unit IDs in place above.
-  static const bool useTestAds = true;
 
   static String get bannerAdUnitId {
     if (useTestAds) {
@@ -51,6 +25,16 @@ class AdConstants {
     }
     return Platform.isAndroid ? _androidBannerProdId : _iosBannerProdId;
   }
+
+  // ── Interstitial ──
+  static const String _androidInterstitialTestId =
+      'ca-app-pub-3940256099942544/1033173712';
+  static const String _iosInterstitialTestId =
+      'ca-app-pub-3940256099942544/4411468910';
+  static const String _androidInterstitialProdId =
+      'REPLACE_WITH_REAL_ANDROID_INTERSTITIAL_ID';
+  static const String _iosInterstitialProdId =
+      'REPLACE_WITH_REAL_IOS_INTERSTITIAL_ID';
 
   static String get interstitialAdUnitId {
     if (useTestAds) {
@@ -61,5 +45,53 @@ class AdConstants {
     return Platform.isAndroid
         ? _androidInterstitialProdId
         : _iosInterstitialProdId;
+  }
+
+  // ── Native ──
+  static const String _androidNativeTestId =
+      'ca-app-pub-3940256099942544/2247696110';
+  static const String _iosNativeTestId =
+      'ca-app-pub-3940256099942544/3986624511';
+  static const String _androidNativeProdId =
+      'REPLACE_WITH_REAL_ANDROID_NATIVE_ID';
+  static const String _iosNativeProdId = 'REPLACE_WITH_REAL_IOS_NATIVE_ID';
+
+  static String get nativeAdUnitId {
+    if (useTestAds) {
+      return Platform.isAndroid ? _androidNativeTestId : _iosNativeTestId;
+    }
+    return Platform.isAndroid ? _androidNativeProdId : _iosNativeProdId;
+  }
+
+  // ── Rewarded ──
+  static const String _androidRewardedTestId =
+      'ca-app-pub-3940256099942544/5224354917';
+  static const String _iosRewardedTestId =
+      'ca-app-pub-3940256099942544/1712485313';
+  static const String _androidRewardedProdId =
+      'REPLACE_WITH_REAL_ANDROID_REWARDED_ID';
+  static const String _iosRewardedProdId = 'REPLACE_WITH_REAL_IOS_REWARDED_ID';
+
+  static String get rewardedAdUnitId {
+    if (useTestAds) {
+      return Platform.isAndroid ? _androidRewardedTestId : _iosRewardedTestId;
+    }
+    return Platform.isAndroid ? _androidRewardedProdId : _iosRewardedProdId;
+  }
+
+  // ── App Open ──
+  static const String _androidAppOpenTestId =
+      'ca-app-pub-3940256099942544/9257395921';
+  static const String _iosAppOpenTestId =
+      'ca-app-pub-3940256099942544/5575463023';
+  static const String _androidAppOpenProdId =
+      'REPLACE_WITH_REAL_ANDROID_APP_OPEN_ID';
+  static const String _iosAppOpenProdId = 'REPLACE_WITH_REAL_IOS_APP_OPEN_ID';
+
+  static String get appOpenAdUnitId {
+    if (useTestAds) {
+      return Platform.isAndroid ? _androidAppOpenTestId : _iosAppOpenTestId;
+    }
+    return Platform.isAndroid ? _androidAppOpenProdId : _iosAppOpenProdId;
   }
 }

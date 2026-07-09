@@ -1,3 +1,4 @@
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -24,7 +25,7 @@ class WriteNoteView extends GetView<NotesController> {
       elevation: 0,
       leading: IconButton(
         icon: const Icon(Icons.arrow_back, color: AppColors.backgroundDark),
-        onPressed: () => Get.back(),
+        onPressed: () => FeatureBackHandler.goBack(),
       ),
       title: const Text(
         'Write Notes',
@@ -102,7 +103,10 @@ class WriteNoteView extends GetView<NotesController> {
       alignment: Alignment.centerRight,
       child: Text(
         DateFormat('dd/MM/yyyy').format(DateTime.now()),
-        style: TextStyle(fontSize: 11, color: AppColors.grey.withValues(alpha: 0.6)),
+        style: TextStyle(
+          fontSize: 11,
+          color: AppColors.grey.withValues(alpha: 0.6),
+        ),
       ),
     );
   }

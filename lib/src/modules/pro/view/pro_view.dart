@@ -1,4 +1,4 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

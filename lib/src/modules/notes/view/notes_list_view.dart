@@ -1,4 +1,5 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -47,7 +48,7 @@ class NotesListView extends GetView<NotesController> {
       elevation: 0,
       leading: IconButton(
         icon: const Icon(Icons.arrow_back, color: AppColors.backgroundDark),
-        onPressed: () => Get.back(),
+        onPressed: FeatureBackHandler.goBack,
       ),
       title: const Text(
         'Notes',

@@ -1,4 +1,6 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/native_ad/native_ad_widget.dart';
+import 'package:bubble_level_app/src/modules/onboarding/widgets/onboarding_native_ad_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,36 +23,57 @@ class OnboardingView extends GetView<OnboardingController> {
               child: PageView.builder(
                 controller: controller.pageController,
                 onPageChanged: controller.onPageChanged,
-                itemCount: controller.pages.length,
-                itemBuilder: (context, index) =>
-                    OnboardingPageItem(model: controller.pages[index]),
+                itemCount: controller.totalItems,
+                itemBuilder: (context, index) {
+                  if (index == OnboardingController.adPageIndex) {
+                    return OnboardingNativeAdPage(onSkip: controller.nextPage);
+                  }
+                  final pageIndex = controller.pageIndexFromItem(index);
+                  return OnboardingPageItem(model: controller.pages[pageIndex]);
+                },
               ),
             ),
-            _buildBottomSection(),
+            // ✅ Ad page pe dots aur button mat dikhao
+            Obx(() {
+              if (controller.currentPage.value ==
+                  OnboardingController.adPageIndex) {
+                return const SizedBox.shrink();
+              }
+              return _buildBottomSection();
+            }),
           ],
         ),
       ),
-      bottomNavigationBar: const BannerAdWidget(
-        screen: BannerAdScreen.onboarding,
+      bottomNavigationBar: Obx(
+        () => controller.currentPage.value == OnboardingController.adPageIndex
+            ? const SizedBox.shrink()
+            : const NativeAdWidget(),
       ),
     );
   }
 
   Widget _buildBottomSection() {
     return Container(
-      color: AppColors.white, // ✅ solid white — no gradient needed
+      color: AppColors.white,
       padding: const EdgeInsets.fromLTRB(24, 4, 24, 36),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Obx(
             () => DotIndicator(
-              count: controller.pages.length,
+              count: controller.totalItems,
               current: controller.currentPage.value,
             ),
           ),
-          const SizedBox(height: 20),
-          _buildContinueButton(),
+          Obx(() {
+            final isAdPage =
+                controller.currentPage.value ==
+                OnboardingController.adPageIndex;
+            if (isAdPage) return const SizedBox(height: 4);
+            return Column(
+              children: [const SizedBox(height: 20), _buildContinueButton()],
+            );
+          }),
         ],
       ),
     );

@@ -1,4 +1,5 @@
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -48,7 +49,7 @@ class PlumbLevelView extends GetView<PlumbLevelController> {
       leading: Padding(
         padding: const EdgeInsets.all(8.0),
         child: GestureDetector(
-          onTap: () => Get.back(),
+          onTap: FeatureBackHandler.goBack,
           child: Container(
             decoration: BoxDecoration(
               color: AppColors.grey.withValues(alpha: 0.12),

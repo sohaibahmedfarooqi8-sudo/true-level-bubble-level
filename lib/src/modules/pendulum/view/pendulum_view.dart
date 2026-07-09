@@ -1,5 +1,6 @@
 import 'dart:math';
-import 'package:bubble_level_app/src/core/ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/banner_ads/banner_ad_widget.dart';
+import 'package:bubble_level_app/src/core/ads/feature_back_handler.dart';
 import 'package:bubble_level_app/src/core/constants/app_assets.dart';
 import 'package:bubble_level_app/src/core/constants/app_colors.dart';
 import 'package:bubble_level_app/src/modules/pendulum/controllers/pendulum_controller.dart';
@@ -102,7 +103,7 @@ class _PendulumViewState extends State<PendulumView>
       elevation: 0,
       leading: IconButton(
         icon: const Icon(Icons.arrow_back, color: Colors.black),
-        onPressed: controller.goBack,
+        onPressed: FeatureBackHandler.goBack,
       ),
       title: const Text(
         'Pendulum',

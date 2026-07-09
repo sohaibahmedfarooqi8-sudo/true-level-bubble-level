@@ -16,6 +16,15 @@ class BubbleLevelController extends GetxController {
   // UI States
   var isFrozen = false.obs;
 
+  // True for a few seconds right after calibrate() is pressed. While
+  // true, the ball is force-held at exact center instead of reading the
+  // sensor, so the user gets a clear "this is now your zero" moment
+  // before normal tracking resumes. Separate from isFrozen so the
+  // Freeze button's own meaning isn't affected by calibration.
+  var isCalibrating = false.obs;
+  static const Duration _calibrationHoldDuration = Duration(seconds: 2);
+  Timer? _calibrationHoldTimer;
+
   // True when the ball is sitting in the exact center (level). Drives the
   // green background effect in the widget and fires a one-shot vibration
   // on the moment it becomes true. Uses the same 0.2 threshold as
@@ -39,7 +48,7 @@ class BubbleLevelController extends GetxController {
     _accelerometerSubscription = accelerometerEvents.listen((
       AccelerometerEvent event,
     ) {
-      if (!isFrozen.value) {
+      if (!isFrozen.value && !isCalibrating.value) {
         // Apply Low-pass filter for smooth movement
         // NewValue = (OldValue * (1 - Factor)) + (RawValue * Factor)
         x.value =
@@ -70,9 +79,26 @@ class BubbleLevelController extends GetxController {
 
   void calibrate() {
     // Current raw values become the new zero
-    // We use a temporary listener or current values to set offsets
     xOffset.value = x.value + xOffset.value;
     yOffset.value = y.value + yOffset.value;
+
+    // Force-snap the ball to exact center immediately. Without this,
+    // the smoothing filter in _startListening() would keep blending
+    // from wherever the ball WAS before calibrating (its old, now-
+    // irrelevant position) towards the new zero -- which is exactly
+    // why movement looked broken/sluggish right after calibrating.
+    x.value = 0.0;
+    y.value = 0.0;
+    isCentered.value = true;
+    Vibration.vibrate(duration: 250);
+
+    // Hold the ball at center for a moment so the user clearly sees
+    // "this is now level" before live tracking takes back over.
+    _calibrationHoldTimer?.cancel();
+    isCalibrating.value = true;
+    _calibrationHoldTimer = Timer(_calibrationHoldDuration, () {
+      isCalibrating.value = false;
+    });
   }
 
   void toggleFreeze() {
@@ -92,6 +118,7 @@ class BubbleLevelController extends GetxController {
   @override
   void onClose() {
     _accelerometerSubscription?.cancel();
+    _calibrationHoldTimer?.cancel();
     super.onClose();
   }
 
